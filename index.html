@@ -46,7 +46,7 @@
     }
 
     /* =========================
-       NAVBAR
+      NAVBAR
     ========================== */
 
     .navbar {
@@ -138,7 +138,7 @@
     }
 
     /* =========================
-       HERO
+      HERO
     ========================== */
 
     .hero {
@@ -220,7 +220,7 @@
     }
 
     /* =========================
-       GENERAL
+      GENERAL
     ========================== */
 
     .section {
@@ -254,7 +254,7 @@
     }
 
     /* =========================
-       COLLECTIONS
+      COLLECTIONS
     ========================== */
 
     .collections {
@@ -317,7 +317,7 @@
     }
 
     /* =========================
-       PRODUCTS
+      PRODUCTS
     ========================== */
 
     .products {
@@ -392,7 +392,7 @@
     }
 
     /* =========================
-       ABOUT
+      ABOUT
     ========================== */
 
     .about {
@@ -460,7 +460,7 @@
     }
 
     /* =========================
-       REVIEWS
+      REVIEWS
     ========================== */
 
     .testimonials {
@@ -505,7 +505,7 @@
     }
 
     /* =========================
-       SOCIAL
+      SOCIAL
     ========================== */
 
     .social-header {
@@ -537,7 +537,7 @@
     }
 
     /* =========================
-       CTA
+      CTA
     ========================== */
 
     .cta {
@@ -571,7 +571,7 @@
     }
 
     /* =========================
-       FOOTER
+      FOOTER
     ========================== */
 
     footer {
@@ -823,7 +823,7 @@
 }
 
     /* =========================
-       MOBILE VIEW
+      MOBILE VIEW
     ========================== */
 
     @media (max-width: 900px) {
@@ -980,13 +980,75 @@
         gap: 10px;
       }
     }
+
+/* AUTHENTICATION MODAL */
+
+#authBox {
+  width: min(90%, 400px);
+  padding: 30px;
+  border: none;
+  border-radius: 12px;
+  background: #fff;
+  color: #111;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.25);
+
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+}
+
+/* Hide dialog when closed */
+#authBox:not([open]) {
+  display: none;
+}
+
+/* Dark background */
+#authBox::backdrop {
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(4px);
+}
+
+/* Input fields */
+#authBox input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin: 12px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+/* Buttons */
+#authBox button {
+  padding: 10px 14px;
+  margin: 5px 3px 0 0;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  background: #111;
+  color: #fff;
+}
+
+#authBox button:hover {
+  background: #444;
+}
+
+#authMsg {
+  font-size: 13px;
+  color: #c0392b;
+}
+
   </style>
 </head>
 
 <body>
 
   <!-- =========================
-       NAVBAR
+      NAVBAR
   ========================== -->
 
   <header class="navbar">
@@ -1020,7 +1082,6 @@
       <button class="menu-btn" onclick="toggleMenu()">
         ☰
       </button>
-
     </div>
 
   </header>
@@ -1035,7 +1096,7 @@
     <h2>Your Cart</h2>
 
     <button class="cart-close" onclick="closeCart()">
-      ×
+      ×(Twitter)
     </button>
   </div>
 
@@ -1060,7 +1121,7 @@
 
 
   <!-- =========================
-       HERO SECTION
+      HERO SECTION
   ========================== -->
 
   <section class="hero">
@@ -1097,7 +1158,7 @@
 
 
   <!-- =========================
-       COLLECTIONS
+      COLLECTIONS
   ========================== -->
 
   <section class="section" id="collections">
@@ -1186,7 +1247,7 @@
 
 
   <!-- =========================
-       PRODUCTS
+      PRODUCTS
   ========================== -->
 
   <section class="section" id="shop">
@@ -1425,7 +1486,7 @@
       </article>
 
             <!--product 6-->
-       <article class="product-card">
+      <article class="product-card">
 
         <div class="product-image">
 
@@ -1465,7 +1526,7 @@
 
       </article>
             <!--product 7-->
-       <article class="product-card">
+      <article class="product-card">
 
         <div class="product-image">
 
@@ -1505,7 +1566,7 @@
 
       </article>
             <!--product 8-->
-       <article class="product-card">
+      <article class="product-card">
 
         <div class="product-image">
 
@@ -1620,7 +1681,7 @@
 
 
   <!-- =========================
-       TESTIMONIALS
+      TESTIMONIALS
   ========================== -->
 
   <section class="section">
@@ -1741,7 +1802,7 @@
 
 
   <!-- =========================
-       SOCIAL
+      SOCIAL
   ========================== -->
 
   <section class="section">
@@ -1767,7 +1828,6 @@
         </a>
 
           <a href="https://www.tiktok.com/@marvebliqsd?_r=1&_t=ZS-99iEVhUR1ds">
-        <a href="">
           TikTok
         </a>
 
@@ -1818,7 +1878,7 @@
 
 
   <!-- =========================
-       CTA
+      CTA
   ========================== -->
 
   <section class="cta">
@@ -1848,7 +1908,7 @@
 
 
   <!-- =========================
-       FOOTER
+      FOOTER
   ========================== -->
 
   <footer id="contact">
@@ -1965,7 +2025,7 @@
 
 
   <!-- =========================
-       JAVASCRIPT
+      JAVASCRIPT
   ========================== -->
 
   <script>
@@ -2230,10 +2290,50 @@ function checkoutWhatsApp() {
         nav.style.borderBottom = "1px solid #ddd";
 
       }
-
     }
-
   </script>
+<!--Log in-->
 
+<button id="authBtn" style="position:fixed;right:16px;bottom:16px;z-index:999;
+  padding:12px 18px;border:0;border-radius:30px;background:#111;color:#fff">Sign in</button>
+
+<dialog id="authBox">
+  <h3>Sign in to order</h3>
+  <input id="authEmail" type="email" placeholder="Email">
+  <input id="authPass" type="password" placeholder="Password">
+  <p id="authMsg"></p>
+  <button id="inBtn">Sign in</button>
+  <button id="upBtn">Create account</button>
+  <button onclick="authBox.close()">Close</button>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const db = supabase.createClient('https://bfbyswwkdpjkxfxcuwmn.supabase.co', 'sb_publishable_ieAFHwPqCUkaKGwLRBygdg_Yy8nmnL-');
+let user = null;
+
+db.auth.onAuthStateChange((event, session) => {
+  user = session?.user || null;
+  authBtn.textContent = user ? 'Sign out' : 'Sign in';
+});
+
+authBtn.onclick = () => user ? db.auth.signOut() : authBox.showModal();
+
+async function auth(method) {
+  const { data, error } = await db.auth[method]({
+    email: authEmail.value, password: authPass.value
+  });
+  if (error) authMsg.textContent = error.message;
+  else if (data.session) authBox.close();
+  else authMsg.textContent = 'Check your email to confirm your account.';
+}
+inBtn.onclick = () => auth('signInWithPassword');
+upBtn.onclick = () => auth('signUp');
+
+function requireLogin() {
+  if (!user) authBox.showModal();
+  return !!user;
+}
+</script>
 </body>
 </html>
